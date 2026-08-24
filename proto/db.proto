@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package proto;
+
+// Defines the Go package import path and name for the generated code
+option go_package = "bitcask-engine/proto";
+
+// DatabaseService provides remote access to the Bitcask Storage Engine
+service DatabaseService {
+  // Put a new Key-Value pair into the database
+  rpc Put(PutRequest) returns (PutResponse);
+  
+  // Get the value for a specified Key
+  rpc Get(GetRequest) returns (GetResponse);
+  
+  // Delete a specified Key from the database
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  
+  // Stream live hardware and database metrics continuously
+  rpc StreamMetrics(MetricsRequest) returns (stream MetricsResponse);
+  
+  // Scan database keys by an optional prefix
+  rpc Scan(ScanRequest) returns (ScanResponse);
+}
+
+message PutRequest {
+  bytes key = 1;
+  bytes value = 2;
+}
+
+message PutResponse {
+  bool success = 1;
+}
+
+message GetRequest {
+  bytes key = 1;
+}
+
+message GetResponse {
+  bytes value = 1;
+}
+
+message DeleteRequest {
+  bytes key = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+}
+
+message MetricsRequest {}
+
+message MetricsResponse {
+  float cpu_usage_percent = 1;
+  float ram_usage_mb = 2;
+  int32 total_keys = 3;
+}
+
+message ScanRequest {
+  string prefix = 1;
+}
+
+message KeyValue {
+  bytes key = 1;
+  bytes value = 2;
+}
+
+message ScanResponse {
+  repeated KeyValue pairs = 1;
+}

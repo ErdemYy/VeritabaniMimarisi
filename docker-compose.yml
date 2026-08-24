@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  bitcask-db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bitcask-db
+    ports:
+      - "50051:50051"
+    volumes:
+      # Map the local './db_data' directory to the container's '/app/data'
+      # This ensures append-only logs persist across container restarts.
+      - ./db_data:/app/data
+    restart: unless-stopped
+    environment:
+      # If your Go server respects environment variables for paths/ports, set them here.
+      - GIN_MODE=release
